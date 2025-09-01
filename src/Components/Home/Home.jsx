@@ -14,7 +14,7 @@ const Home = () => {
         <AboutRE />
         <OurService />
         <StartYourJourney />
-        <AdvisorsSection/>
+        
         <TestimonialSection />
         <ContactSection />
     </div>

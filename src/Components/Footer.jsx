@@ -1,71 +1,78 @@
-import React, { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import React from "react";
+import logo from "/src/assets/Logo.jpg";
 
 const Footer = () => {
-  useEffect(() => {
-    AOS.init({ duration: 1000, once: true });
-  }, []);
+  const pages = [
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/about" },
+    { name: "Properties", href: "/property" },
+    { name: "Blogs", href: "/blogs" },
+    { name: "Contact Us", href: "/contact" },
+  ];
+
+  const contactInfo = {
+    address:
+      "lumni Ave, Indian Institute Of Technology, Chennai, Tamil Nadu 600036",
+    phone: "+91 987654321",
+    email: "abc@gmail.com",
+  };
 
   return (
-    <footer className="bg-blue-100 py-10 px-4 font-family">
-      <div className="max-w-5xl mx-auto flex flex-col items-center">
-        {/* Logo / Title */}
-        <h2
-          className="text-2xl sm:text-3xl font-bold mb-6 text-center"
-          data-aos="fade-up"
-        >
-          Rockfort Developers
-        </h2>
-
-        {/* Footer Nav Links */}
-        <nav
-          className="flex flex-col sm:flex-row flex-wrap justify-center gap-4 sm:gap-6 mb-8 text-center"
-          data-aos="zoom-in"
-        >
-          <a href="/" className="text-gray-800 hover:text-blue-600">
-            Home
-          </a>
-          <a href="/projects" className="text-gray-800 hover:text-blue-600">
-            Projects
-          </a>
-          <a href="/about" className="text-gray-800 hover:text-blue-600">
-            About Us
-          </a>
-          <a href="/blogs" className="text-gray-800 hover:text-blue-600">
-            Blogs
-          </a>
-          <a href="/contact" className="text-gray-800 hover:text-blue-600">
-            Contact
-          </a>
-        </nav>
-
-        {/* Email Subscription */}
-        <div
-          className="flex flex-col sm:flex-row w-full max-w-md mb-6 gap-3 sm:gap-0"
-          data-aos="fade-right"
-        >
-          <input
-            type="email"
-            placeholder="Email Id"
-            className="flex-1 border border-gray-300 rounded-md sm:rounded-l-md sm:rounded-r-none px-3 py-2 outline-none"
-          />
-          <button className="bg-blue-600 text-white px-4 py-2 rounded-md sm:rounded-r-md sm:rounded-l-none hover:bg-blue-700 cursor-pointer">
-            Enquiry Now
-          </button>
+    <footer className="bg-gray-100 py-10 px-4 sm:px-6 lg:px-8 font-family">
+      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
+        {" "}
+        {/* Adjusted gap for vertical lines */}
+        {/* Course Section */}
+        <div className="flex flex-col md:pr-8">
+          {" "}
+          {/* Added right padding for spacing before next column's border */}
+          <img src={logo} alt="" className="w-50 "/>
+          <p className="text-sm md:text-base leading-loose mt-3">
+            We’re committed to helping you discover more than just land—we help
+            you find the right property to build your future. From approved
+            plots to prime properties, we offer secure, well-connected land
+            across top locations.
+          </p>
         </div>
-
-        {/* Footer Description */}
-        <p
-          className="text-center text-sm sm:text-base text-gray-700 max-w-2xl px-2"
-          data-aos="fade-up"
-        >
-          We're committed to helping you find more than just a house — we help
-          you discover a place to call home. From approved plots to premium
-          villas and flats, we offer secure, well-connected properties across
-          prime locations.
-        </p>
+        {/* Pages Section */}
+        <div className="flex flex-col md:border-l md:border-gray-300 md:pl-8 md:pr-8">
+          {" "}
+          {/* Added left border and padding */}
+          <h3 className="text-lg font-semibold text-gray-800 mb-4 md:text-center">
+            Quick Links
+          </h3>{" "}
+          {/* Added text-center */}
+          <ul className="space-y-2 w-full md:text-center">
+            {" "}
+            {/* Added w-full and text-center to align content */}
+            {pages.map((page, index) => (
+              <li key={index}>
+                <a
+                  href={page.href}
+                  className="text-gray-600 hover:text-gray-900 text-sm"
+                >
+                  {page.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {/* Contact Information Section */}
+        <div className="flex flex-col md:border-l md:border-gray-300 md:pl-8">
+          {" "}
+          {/* Added left border and padding */}
+          <h3 className="text-lg font-semibold text-gray-800 mb-4">Social Links</h3>{" "}
+          {/* Empty heading for alignment */}
+          <div className="space-y-2 text-sm text-gray-600 flex">
+            <p></p>
+          </div>
+        </div>
       </div>
+
+      {/* Horizontal Line */}
+      <hr className="my-8 border-gray-300 w-full max-w-4xl mx-auto" />
+
+      {/* You can add copyright or other bottom content here if needed */}
     </footer>
   );
 };

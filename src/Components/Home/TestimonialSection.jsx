@@ -56,11 +56,11 @@ const TestimonialSection = () => {
             <svg
               key={i}
               xmlns="http://www.w3.org/2000/svg"
-              fill={i < 4 ? "currentColor" : "none"}
+              fill={i < 5 ? "currentColor" : "none"}
               viewBox="0 0 24 24"
               stroke="currentColor"
               className={`w-6 h-6 ${
-                i < 4 ? "text-blue-500" : "text-gray-300"
+                i < 5 ? "text-blue-500" : "text-gray-300"
               }`}
             >
               <path

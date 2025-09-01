@@ -66,33 +66,7 @@ const StartYourJourney = () => {
       price: "Starts from ₹25L",
       approval: "DTCP Approved",
     },
-    {
-      id: 7,
-      image: plot7,
-      category: "Plots",
-      title: "Perupakkam, Chennai",
-      size: "2/3 BHK Rooms",
-      price: "Starts from ₹25L",
-      approval: "DTCP Approved",
-    },
-    {
-      id: 8,
-      image: plot8,
-      category: "Plots",
-      title: "Perupakkam, Chennai",
-      size: "2/3 BHK Rooms",
-      price: "Starts from ₹25L",
-      approval: "DTCP Approved",
-    },
-    {
-      id: 9,
-      image: plot9,
-      category: "Plots",
-      title: "Perupakkam, Chennai",
-      size: "2/3 BHK Rooms",
-      price: "Starts from ₹25L",
-      approval: "DTCP Approved",
-    },
+    
   ];
 
   return (

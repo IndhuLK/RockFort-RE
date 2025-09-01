@@ -8,6 +8,11 @@ import Footer from './Components/Footer';
 import Aboutus from './Components/About.jsx/Aboutus';
 import ContactUs from './Components/Contact/ContactUs';
 import Project from './Components/Project/Project';
+import PropertyKnowledge from './Components/Project/PropertyKnowledge';
+import PropertyDetails from './Components/Project/PropertyDetails';
+import Admin from './Components/Admin';
+import AdminLogin from './Components/AdminLogin';
+import PropertyManagement from './Components/PropertyManagement';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -22,6 +27,11 @@ function App() {
       <Route path="/about"  element={<Aboutus />} />
       <Route path="/contact"  element={<ContactUs />} />
       <Route path="/projects"  element={<Project />} />
+      <Route path="/projects/blog-page-banner"  element={<PropertyKnowledge />} />
+      <Route path="/property/:id" element={<PropertyDetails />} />
+      <Route path="/admin" element={<Admin />} />
+      <Route path="/admin-login" element={<AdminLogin />} />
+      <Route path="/property-management" element={<PropertyManagement />} />
     </Routes>
     <Footer />
     </BrowserRouter>

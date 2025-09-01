@@ -1,11 +1,12 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { Bed, Home, Ruler } from "lucide-react";
-import plot1 from '../../assets/Plot1.jpg';
-import plot2 from '../../assets/Plot2.jpg';
-import plot3 from '../../assets/Plot3.jpg';
-import plot4 from '../../assets/Plot4.jpg';
-import plot5 from '../../assets/Plot5.jpg';
-import plot6 from '../../assets/Plot6.jpg';
+import plot1 from "../../assets/Plot1.jpg";
+import plot2 from "../../assets/Plot2.jpg";
+import plot3 from "../../assets/Plot3.jpg";
+import plot4 from "../../assets/Plot4.jpg";
+import plot5 from "../../assets/Plot5.jpg";
+import plot6 from "../../assets/Plot6.jpg";
 
 const properties = [
   {
@@ -70,7 +71,7 @@ const properties = [
     location: "OMR, Chennai",
     size: "2800 Sq.ft",
     bhk: "4BHK",
-    rera: "RERA",
+
     image: plot6,
     badges: ["Villa", "Sale"],
   },
@@ -84,6 +85,7 @@ const badgeColors = {
 };
 
 const PropertyCard = ({ property }) => {
+  const navigate = useNavigate();
   return (
     <div
       className="bg-white rounded-xl shadow-lg overflow-hidden 
@@ -96,15 +98,17 @@ const PropertyCard = ({ property }) => {
           className="w-full h-48 object-cover"
         />
         <div className="absolute top-2 left-2 flex gap-2">
-  {property.badges.map((badge, index) => (
-    <span
-      key={index}
-      className={`text-xs px-3 py-1 rounded-full shadow ${badgeColors[badge] || "bg-gray-600 text-white"}`}
-    >
-      {badge}
-    </span>
-  ))}
-</div>
+          {property.badges.map((badge, index) => (
+            <span
+              key={index}
+              className={`text-xs px-3 py-1 rounded-full shadow ${
+                badgeColors[badge] || "bg-gray-600 text-white"
+              }`}
+            >
+              {badge}
+            </span>
+          ))}
+        </div>
       </div>
       <div className="p-4">
         <h3 className="font-semibold text-gray-800 text-lg mb-1">
@@ -117,24 +121,20 @@ const PropertyCard = ({ property }) => {
           <div className="flex items-center gap-1 ">
             <Ruler className="w-4 h-4 text-blue-600" /> {property.size}
           </div>
-          <div className="flex items-center gap-1 ">
-            <Bed className="w-4 h-4 text-blue-600" /> {property.bhk}
-          </div>
-          <div className="flex items-center gap-1">
-            <Home className="w-4 h-4 text-blue-600" /> Type
-          </div>
+          
           <div>
-            <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
-              {property.rera}
+            <span className="bg-blue-100 text-lg text-gray-900 px-2 py-1 rounded font-bold">
+              {property.price}
             </span>
           </div>
         </div>
         <div className="border w-full text-gray-300"></div>
         {/* Price & Contact */}
-        <div className="flex items-center justify-between">
-          <p className="font-bold text-lg text-gray-900">{property.price}</p>
-          <button className="text-blue-600 font-medium hover:underline cursor-pointer">
-            Contact
+        <div className=" text-center">
+         
+          <button onClick={() => navigate(`/property/${property.id}`)} 
+          className="text-blue-600 font-medium hover:underline cursor-pointer">
+            View More
           </button>
         </div>
       </div>
