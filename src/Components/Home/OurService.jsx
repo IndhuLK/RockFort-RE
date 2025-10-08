@@ -1,11 +1,40 @@
-import React from "react";
+import React, { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import { Home, Award, Clock, Shield } from "lucide-react";
+import shield from "../../assets/shield.png";
+import badge from "../../assets/badge.png";
+import house from "../../assets/house.png";
+import quick from "../../assets/quick.png";
+import Education from "../../assets/school.png";
+import capital from "../../assets/capital.png";
+import investment from "../../assets/investment.png";
+import airport from "../../assets/departure.gif";
+import smartcity from "../../assets/smart-city.png";
+import costs from "../../assets/costs.png";
+import it from "../../assets/IT.png";
+import factory from "../../assets/factory.png";
 
 const OurService = () => {
+  useEffect(() => {
+    AOS.init({ duration: 1000, once: true });
+  }, []);
+
+  const features = [
+    { img: capital, title: "Emerging Capital" },
+  { img: airport, title: "Global Gateway" },
+  { img: investment, title: "Smart Investment" },
+  { img: factory, title: "Industrial Powerhouse" },
+  { img: it, title: "Tech Destination" },
+  { img: Education, title: "Education Hub" },
+  { img: smartcity, title: "Modern City" },
+  { img: costs, title: "Affordable Living" },
+  ];
+
   return (
     <div className="font-family">
-      <div className="text-center space-y-5 max-w-5xl mx-auto mb-5">
-        <h2 className="md:text-3xl text-xl font-bold ">Our Services</h2>
+      <div className="text-center space-y-5 max-w-5xl mx-auto mb-5" data-aos="fade-up">
+        <h2 className="md:text-3xl text-xl font-bold">Why Invest in Trichy?</h2>
         <p className="px-4 md:px-20 leading-loose text-gray-600">
           From property search to final possession, we’re with you throughout
           your real estate journey. Our services include home buying assistance,
@@ -15,57 +44,25 @@ const OurService = () => {
         </p>
       </div>
 
-      {/*Services */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10">
-        
-        {/* Card 1 */}
-        <div className="flex items-start p-6 border border-blue-400 rounded-lg shadow-md 
-        hover:shadow-lg transition">
-          <Home className="w-10 h-10 text-blue-500 mr-4" />
-          <div>
-            <h3 className="font-semibold text-lg mb-2">Affordable Property Tax</h3>
-            <p className="text-gray-600">
-              Get expert help with clear, budget-friendly tax calculations and guidance.
-            </p>
+{/*Services */}
+      <div className="py-10 bg-white">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-10 text-center">
+        {features.map((item, index) => (
+          <div
+            key={index}
+            className="flex flex-col items-center justify-center p-6 rounded-xl  hover:shadow-lg transition-transform hover:-translate-y-1"
+            data-aos="fade-up"
+          >
+            <img
+              src={item.img}
+              alt={item.title}
+              className="w-16 h-16 mb-4 transition-transform duration-300 hover:scale-110"
+            />
+            <h3 className="text-lg font-semibold text-gray-800">{item.title}</h3>
           </div>
-        </div>
-
-        {/* Card 2 */}
-        <div className="flex items-start p-6 bg-blue-50 rounded-lg shadow-md
-         hover:shadow-lg transition">
-          <Award className="w-10 h-10 text-blue-500 mr-4" />
-          <div>
-            <h3 className="font-semibold text-lg mb-2">Quality You Can Trust</h3>
-            <p className="text-gray-600">
-              Every home is inspected and built to meet the highest construction standards.
-            </p>
-          </div>
-        </div>
-
-        {/* Card 3 */}
-        <div className="flex items-start p-6 bg-blue-50 rounded-lg shadow-md hover:shadow-lg transition">
-          <Clock className="w-10 h-10 text-blue-500 mr-4" />
-          <div>
-            <h3 className="font-semibold text-lg mb-2">Fast & Easy Process</h3>
-            <p className="text-gray-600">
-              From property search to paperwork, we make every step simple and hassle-free.
-            </p>
-          </div>
-        </div>
-
-        {/* Card 4 */}
-        <div className="flex items-start p-6 border border-blue-400 rounded-lg shadow-md
-         hover:shadow-lg transition">
-          <Shield className="w-10 h-10 text-blue-500 mr-4 text-center" />
-          <div>
-            <h3 className="font-semibold text-lg mb-2">Secure Your Property</h3>
-            <p className="text-gray-600">
-              We offer property insurance plans that guard against risks and give you peace of mind.
-            </p>
-          </div>
-        </div>
-
+        ))}
       </div>
+    </div>
     </div>
   );
 };

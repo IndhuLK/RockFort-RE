@@ -1,5 +1,6 @@
-import React, {useState} from 'react';
-
+import React, { useEffect, useState } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 // Import all images
 import commercialBuildings from '../../assets/Image1.jpg';
@@ -11,7 +12,6 @@ import documents from '../../assets/Image3.jpg';
 import marketAnalysis from '../../assets/Image3.jpg';
 import verification from '../../assets/Image2.jpg';
 import transparency from '../../assets/Image1.jpg';
-
 
 const categories = [
   {
@@ -54,14 +54,18 @@ const categories = [
 
 const AboutRE = () => {
   const [activeCategory, setActiveCategory] = useState('transparent');
-  
+
+  useEffect(() => {
+    AOS.init({ duration: 1000, once: true });
+  }, []);
+
   const currentImages = categories.find(cat => cat.id === activeCategory)?.images || categories[0].images;
 
   return (
-    <div className=" max-w-7xl mx-auto px-6 py-16 font-family">
+    <div className="max-w-7xl mx-auto px-6 py-16 font-family">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         {/* Left Side - Images */}
-        <div className="space-y-4">
+        <div className="space-y-4" data-aos="zoom-in">
           {/* Main large image */}
           <div className="relative overflow-hidden rounded-2xl shadow-elevated group">
             <img 
@@ -74,7 +78,7 @@ const AboutRE = () => {
           
           {/* Two smaller images */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="relative overflow-hidden rounded-xl shadow-soft group">
+            <div className="relative overflow-hidden rounded-xl shadow-soft group" data-aos="fade-right">
               <img 
                 src={currentImages.secondary}
                 alt="Secondary property showcase"
@@ -82,7 +86,7 @@ const AboutRE = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
-            <div className="relative overflow-hidden rounded-xl shadow-soft group">
+            <div className="relative overflow-hidden rounded-xl shadow-soft group" data-aos="fade-left">
               <img 
                 src={currentImages.tertiary}
                 alt="Tertiary property showcase"
@@ -94,7 +98,7 @@ const AboutRE = () => {
         </div>
 
         {/* Right Side - Content */}
-        <div className="space-y-8">
+        <div className="space-y-8" data-aos="fade-up">
           <div>
             <h2 className="md:text-3xl text-xl font-bold text-foreground mb-6">
               About Us
@@ -108,41 +112,20 @@ const AboutRE = () => {
           </div>
 
           {/* Interactive Category Buttons */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4" data-aos="fade-up" data-aos-delay="200">
             {categories.map((category) => (
               <div
                 key={category.id}
                 variant={activeCategory === category.id ? "real-estate-active" : "real-estate"}
                 size="real-estate"
                 onClick={() => setActiveCategory(category.id)}
-                className="text-left justify-start font-medium bg-blue-200 cursor-pointer
-                rounded-lg hover:text-white hover:bg-blue-500 px-2 py-1"
+                className="text-center justify-start font-medium bg-blue-200 cursor-pointer
+                rounded-lg hover:text-white hover:bg-green-400 px-2 py-10"
               >
                 {category.title}
               </div>
             ))}
           </div>
-
-          {/* Additional content based on active category 
-          <div className="mt-8 p-6 bg-card rounded-xl shadow-soft border border-real-estate-primary/10">
-            <h3 className="text-xl font-semibold text-foreground mb-3">
-              {categories.find(cat => cat.id === activeCategory)?.title}
-            </h3>
-            <p className="text-real-estate-neutral">
-              {activeCategory === 'transparent' && 
-                "We believe in complete transparency in all our dealings. Every transaction is conducted with full disclosure and honest communication."
-              }
-              {activeCategory === 'verified' && 
-                "All our properties undergo rigorous verification processes to ensure authenticity and legal compliance before listing."
-              }
-              {activeCategory === 'local' && 
-                "Our team consists of local market experts who understand the nuances of each neighborhood and can provide valuable insights."
-              }
-              {activeCategory === 'hassle-free' && 
-                "We handle all documentation and legal procedures, making your property transaction smooth and stress-free."
-              }
-            </p>
-          </div>*/}
         </div>
       </div>
     </div>

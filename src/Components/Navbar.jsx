@@ -11,12 +11,9 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", href: "/" },
     {
-      name: "Projects",
+      name: "Property",
       href: "/projects",
-      submenu: [
-        { name: "Projects Page Banner", href: "/projects" },
-        { name: "Blog Page Banner", href: "/projects/blog-page-banner" },
-      ],
+      
     },
     { name: "About Us", href: "/about" },
     { name: "Blogs", href: "/blogs" },

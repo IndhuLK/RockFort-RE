@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const comingSoonProjects = [
   {
@@ -22,10 +24,17 @@ const comingSoonProjects = [
 ];
 
 const ComingSoon = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  }, []);
+
   return (
     <section className="max-w-7xl mx-auto px-4 py-12 font-family">
       {/* Heading */}
-      <div className=" mb-8">
+      <div className="mb-8" data-aos="fade-right">
         <h2 className="text-2xl md:text-3xl font-bold">
           Coming Soon: Your Future Home
         </h2>
@@ -38,10 +47,12 @@ const ComingSoon = () => {
 
       {/* Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {comingSoonProjects.map((project) => (
+        {comingSoonProjects.map((project, index) => (
           <div
             key={project.id}
             className="relative rounded-2xl overflow-hidden shadow-lg group"
+            data-aos="zoom-in"
+            data-aos-delay={index * 200} // stagger effect
           >
             {/* Background Image */}
             <img

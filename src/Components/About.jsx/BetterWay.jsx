@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import homeImg from "../../assets/home.jpg"; // replace with your image path
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const steps = [
   {
@@ -20,17 +22,26 @@ const steps = [
 ];
 
 const BetterWay = () => {
+  useEffect(() => {
+    AOS.init({ duration: 1000, once: true });
+  }, []);
+
   return (
-    <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
+    <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center overflow-hidden font-family">
       {/* Left Side Content */}
-      <div>
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8 leading-snug">
+      <div data-aos="fade-right">
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8 leading-snug" data-aos="fade-up">
           Experience a Better Way <br /> to Buy Property
         </h2>
 
         <div className="space-y-8 relative">
           {steps.map((step, index) => (
-            <div key={step.id} className="flex items-start gap-4 relative">
+            <div
+              key={step.id}
+              className="flex items-start gap-4 relative"
+              data-aos="fade-up"
+              data-aos-delay={index * 200}
+            >
               {/* Number Circle with Line */}
               <div className="relative flex flex-col items-center">
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white font-bold z-10">
@@ -58,7 +69,7 @@ const BetterWay = () => {
       </div>
 
       {/* Right Side Image */}
-      <div>
+      <div data-aos="fade-left">
         <img
           src={homeImg}
           alt="Property"

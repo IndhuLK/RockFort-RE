@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Slider from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
 import house1 from "../../assets/house1.jpg";
 import house2 from "../../assets/house2.jpg";
 import house3 from "../../assets/Image1.jpg";
@@ -44,13 +47,20 @@ const NextArrow = ({ onClick }) => (
 );
 
 const Gallery = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  }, []);
+
   const settings = {
     centerMode: true,      // Center active slide
     centerPadding: "60px", // Show part of side slides
     slidesToShow: 1.5,     // Show main + partial next
-    infinite: true,        
-    autoplay: true,        
-    autoplaySpeed: 3000,   
+    infinite: true,
+    autoplay: true,
+    autoplaySpeed: 3000,
     speed: 500,
     arrows: true,
     dots: false,
@@ -59,12 +69,14 @@ const Gallery = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-6 font-family">
-      <h2 className="text-2xl font-bold text-center mb-6">Gallery</h2>
+    <div className="max-w-5xl mx-auto p-6 font-family" data-aos="fade-up">
+      <h2 className="text-2xl font-bold text-center mb-6" data-aos="fade-down">
+        Gallery
+      </h2>
 
       <Slider {...settings}>
         {images.map((item, i) => (
-          <div key={i} className="px-2">
+          <div key={i} className="px-2" data-aos="zoom-in" data-aos-delay={i * 200}>
             <div className="relative rounded-xl overflow-hidden shadow-lg">
               {/* Image */}
               <img

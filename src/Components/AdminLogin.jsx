@@ -9,7 +9,7 @@ const AdminLogin = () => {
   const handleLogin = () => {
     if (username === "admin" && password === "Rockfort") {
       localStorage.setItem("isAdmin", "true");
-      navigate("/admin");
+      navigate("/dashboard");
     } else {
       alert("Invalid username or password");
     }

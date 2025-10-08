@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bed, Home, Ruler } from "lucide-react";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
 import plot1 from "../../assets/Plot1.jpg";
 import plot2 from "../../assets/Plot2.jpg";
 import plot3 from "../../assets/Plot3.jpg";
@@ -11,17 +14,19 @@ import plot6 from "../../assets/Plot6.jpg";
 const properties = [
   {
     id: 1,
+    slug: "1-cent-land-for-sale-near-porur-chennai",
     title: "1 Cent Land For Sale - Near Porur,    Chennai",
     price: "₹30 Lac",
     location: "Porur, Chennai",
     size: "1200 Sq.ft",
     bhk: "2BHK",
     rera: "DTCP",
-    image: plot1, // Replace with real images
-    badges: ["Plot", "Sale"],
+    image: plot1,
+    badges: ["Premium", "Most"],
   },
   {
     id: 2,
+    slug: "1-cent-land-for-sale-near-vadapalani-chennai",
     title: "1 Cent Land For Sale - Near Vadapalani, Chennai",
     price: "₹25 Lac",
     location: "Vadapalani, Chennai",
@@ -29,7 +34,7 @@ const properties = [
     bhk: "3BHK",
     rera: "DTCP",
     image: plot2,
-    badges: ["Plot", "Sale"],
+    badges: ["Featured", "Premium"],
   },
   {
     id: 3,
@@ -40,7 +45,7 @@ const properties = [
     bhk: "2/3BHK",
     rera: "RERA",
     image: plot3,
-    badges: ["Apartment", "Sale"],
+    badges: ["Most", "Premium"],
   },
   {
     id: 4,
@@ -51,7 +56,7 @@ const properties = [
     bhk: "4BHK",
     rera: "DTCP",
     image: plot4,
-    badges: ["Villa", "Sale"],
+    badges: ["Premium", "Featured"],
   },
   {
     id: 5,
@@ -62,7 +67,7 @@ const properties = [
     bhk: "2/3BHK",
     rera: "RERA",
     image: plot5,
-    badges: ["Apartment", "Sale"],
+    badges: ["Featured", "Most"],
   },
   {
     id: 6,
@@ -71,16 +76,15 @@ const properties = [
     location: "OMR, Chennai",
     size: "2800 Sq.ft",
     bhk: "4BHK",
-
     image: plot6,
-    badges: ["Villa", "Sale"],
+    badges: ["Premium", "Featured"],
   },
 ];
 
 const badgeColors = {
-  Plot: "bg-blue-100 text-blue-800",
-  Sale: "bg-green-100 text-green-800",
-  Apartment: "bg-purple-100 text-purple-800",
+  Premium: "bg-yellow-200 text-blue-800",
+  Featured: "bg-green-100 text-green-800",
+  Most: "bg-purple-100 text-purple-800",
   Villa: "bg-pink-100 text-pink-800",
 };
 
@@ -88,6 +92,7 @@ const PropertyCard = ({ property }) => {
   const navigate = useNavigate();
   return (
     <div
+      data-aos="fade-up"
       className="bg-white rounded-xl shadow-lg overflow-hidden 
     hover:shadow-lg transition"
     >
@@ -121,9 +126,10 @@ const PropertyCard = ({ property }) => {
           <div className="flex items-center gap-1 ">
             <Ruler className="w-4 h-4 text-blue-600" /> {property.size}
           </div>
-          
+
           <div>
-            <span className="bg-blue-100 text-lg text-gray-900 px-2 py-1 rounded font-bold">
+            <span className="bg-blue-100 text-lg text-gray-900 px-2 py-1 
+            rounded font-bold">
               {property.price}
             </span>
           </div>
@@ -131,9 +137,15 @@ const PropertyCard = ({ property }) => {
         <div className="border w-full text-gray-300"></div>
         {/* Price & Contact */}
         <div className=" text-center">
-         
-          <button onClick={() => navigate(`/property/${property.id}`)} 
-          className="text-blue-600 font-medium hover:underline cursor-pointer">
+          <button
+            onClick={() => {
+              navigate(`/property/${property.slug}`);
+              setTimeout(() => {
+                window.scrollTo(0, 0);
+              }, 100);
+            }}
+            className="text-blue-600 font-medium hover:underline cursor-pointer"
+          >
             View More
           </button>
         </div>
@@ -143,13 +155,23 @@ const PropertyCard = ({ property }) => {
 };
 
 const TopRatedProperties = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  }, []);
+
   return (
     <section className="py-12 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        <h2
+          className="text-2xl font-bold text-gray-900 mb-2"
+          data-aos="fade-right"
+        >
           Top-Rated Properties Just for You
         </h2>
-        <p className="text-gray-600 mb-8">
+        <p className="text-gray-600 mb-8" data-aos="fade-left">
           From premium plots to luxury villas and modern apartments, these
           projects are handpicked for their value, location, and quality. Find
           the one that fits your lifestyle.

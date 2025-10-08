@@ -1,10 +1,16 @@
-import React from "react";
+import React, { useEffect } from "react";
 import bannerImg from "../../assets/aboutHero.jpg";
 import Weare from "../../assets/whoweare.jpg";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const DrivenWeAre = () => {
+  useEffect(() => {
+    AOS.init({ duration: 1000, once: true });
+  }, []);
+
   return (
-    <div className="font-family">
+    <div className="font-family overflow-hidden">
       <section className="relative w-full h-[500px] flex items-center justify-center ">
         {/* Image */}
         <img
@@ -37,10 +43,9 @@ const DrivenWeAre = () => {
       </section>
 
       {/*Who We are */}
-
       <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-8 items-center">
         {/*left image */}
-        <div>
+        <div data-aos="fade-right">
           <img
             src={Weare}
             alt=""
@@ -48,7 +53,7 @@ const DrivenWeAre = () => {
           />
         </div>
         {/*Right side content */}
-        <div>
+        <div data-aos="fade-left">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
             Who We Are
           </h2>
@@ -59,7 +64,6 @@ const DrivenWeAre = () => {
             apartments to independent plots, we deliver trusted solutions for
             every client.
           </p>
-          
         </div>
       </div>
     </div>

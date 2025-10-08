@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Controller } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import house1 from "../../assets/house1.jpg";
 import house2 from "../../assets/house2.jpg";
 import house3 from "../../assets/Image1.jpg";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -36,22 +38,36 @@ export default function AmenitiesCarousel() {
   const [textSwiper, setTextSwiper] = useState(null);
   const [imageSwiper, setImageSwiper] = useState(null);
 
+  // 🔹 AOS init
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  }, []);
+
   return (
     <div className="bg-blue-50 py-12 font-family">
-      <div className="text-center mb-8">
+      <div className="text-center mb-8" data-aos="fade-up">
         <h2 className="text-2xl md:text-3xl font-bold">
-          Amenities That Elevate Everyday Living
-        </h2>
-        <p className="text-gray-600 mt-2 max-w-3xl mx-auto leading-loose">
-          Our projects are designed to offer more than just a home—they offer a
-          lifestyle. From lush green parks to fully equipped gyms, discover
-          amenities that make everyday living more enjoyable.
+          Amenities with Brouchre </h2>
+        <p
+          className="text-gray-600 mt-2 max-w-3xl mx-auto leading-loose"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          Our plots are designed for a premium lifestyle. Enjoy spacious
+          layouts, green surroundings, and a location that keeps you connected
+          to everything that matters.
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 px-6">
+      <div
+        className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-8 px-6"
+        data-aos="zoom-in"
+      >
         {/* LEFT SIDE (Text + controls) */}
-        <div>
+        <div data-aos="fade-right">
           <div className="mt-6">
             <Swiper
               modules={[Navigation, Pagination, Controller]}
@@ -70,7 +86,9 @@ export default function AmenitiesCarousel() {
               {amenities.map((item, index) => (
                 <SwiperSlide key={index}>
                   <h3 className="text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-gray-600 leading-loose">{item.description}</p>
+                  <p className="mt-2 text-gray-600 leading-loose">
+                    {item.description}
+                  </p>
                 </SwiperSlide>
               ))}
             </Swiper>
@@ -93,7 +111,7 @@ export default function AmenitiesCarousel() {
         </div>
 
         {/* RIGHT SIDE (Images) */}
-        <div>
+        <div data-aos="fade-left">
           <Swiper
             modules={[Controller]}
             onSwiper={setImageSwiper}
