@@ -25,6 +25,7 @@ const Hero = () => {
       avatars: [user1, user2, user3],
       bgColor: "bg-gray-200",
       border: true,
+      bgImage: house1,
     },
     {
       id: 2,
@@ -80,9 +81,10 @@ const Hero = () => {
               Own Your Dream Plot, Villa and Resort in Trichy
             </h1>
             <p className="mb-6 text-sm md:text-lg">
-              Explore a wide range of residential and commercial plots in Trichy.
-              Whether you want to buy or invest, we provide verified listings,
-              expert guidance, and a smooth experience from start to finish.
+              Explore a wide range of residential and commercial plots in
+              Trichy. Whether you want to buy or invest, we provide verified
+              listings, expert guidance, and a smooth experience from start to
+              finish.
             </p>
             <a href="/projects">
               <button className="cursor-pointer bg-blue-500/30 backdrop-blur-md border border-blue-300/40 px-4 py-2 rounded shadow-md text-white hover:bg-blue-500/40 transition">
@@ -92,9 +94,9 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* White Info Card */}
+        {/* hidden White Info Card */}
         <div
-          className="absolute md:bottom-[-50px] md:left-1/2 md:transform md:-translate-x-1/2 w-[95%] md:w-[80%] bg-white rounded-xl shadow-lg px-4 md:px-6 py-6 mt-4 md:mt-0 mb-10"
+          className="hidden absolute md:bottom-[-50px] md:left-1/2 md:transform md:-translate-x-1/2 w-[95%] md:w-[80%] bg-white rounded-xl shadow-lg px-4 md:px-6 py-6 mt-4 md:mt-0 mb-10"
           data-aos="zoom-in"
         >
           <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-center text-center md:text-left">
@@ -125,7 +127,8 @@ const Hero = () => {
 
       {/* Stats Section */}
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl mx-auto px-4 md:mt-0 mt-100 mb-10"
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl 
+        mx-auto px-4 md:mt-10 mt-10 mb-1"
         data-aos="fade-up"
       >
         {stats.map((stat) => (
@@ -135,41 +138,34 @@ const Hero = () => {
               stat.bgImage
                 ? `bg-cover bg-center text-white`
                 : `${stat.bgColor} text-black`
-            } ${stat.border ? "border-1 border-gray-400" : ""}`}
+            } ${stat.border ? "border border-gray-400" : ""}`}
             style={
               stat.bgImage ? { backgroundImage: `url(${stat.bgImage})` } : {}
             }
             data-aos="zoom-in"
           >
-            {!stat.bgImage && (
-              <>
-                <h2 className="text-xl md:text-2xl font-bold">{stat.number}</h2>
-                <p className="text-sm">{stat.label}</p>
-                {stat.avatars && (
-                  <div className="flex -space-x-2 mt-4">
-                    {stat.avatars.map((avatar, index) => (
-                      <img
-                        key={index}
-                        src={avatar}
-                        alt=""
-                        className="w-8 h-8 rounded-full border-2 border-white"
-                      />
-                    ))}
-                  </div>
-                )}
-              </>
+            {/* dark overlay if bgImage exists */}
+            {stat.bgImage && (
+              <div className="absolute inset-0 bg-black/40"></div>
             )}
 
-            {stat.bgImage && (
-              <>
-                <div className="absolute inset-0 bg-black/40"></div>
-                <div className="absolute inset-0 flex flex-col justify-center items-start p-4">
-                  <h2 className="text-xl md:text-2xl font-bold">
-                    {stat.number}
-                  </h2>
-                  <p className="text-sm">{stat.label}</p>
-                </div>
-              </>
+            <div className="relative z-10 flex flex-col justify-between h-full">
+              <h2 className="text-xl md:text-2xl font-bold">{stat.number}</h2>
+              <p className="text-sm md:mb-10 mb-10">{stat.label}</p>
+            </div>
+
+            {/* ✅ Avatars always visible */}
+            {stat.avatars && (
+              <div className="absolute bottom-3 left-4 flex -space-x-2 z-20">
+                {stat.avatars.map((avatar, index) => (
+                  <img
+                    key={index}
+                    src={avatar}
+                    alt="avatar"
+                    className="w-8 h-8 rounded-full border-2 border-white shadow-md"
+                  />
+                ))}
+              </div>
             )}
           </div>
         ))}

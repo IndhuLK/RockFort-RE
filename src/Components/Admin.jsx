@@ -7,16 +7,28 @@ import {
   Home,
   LayoutDashboard,
   Menu,
+  FilePlus2,
+  Plus,
+  HousePlus,
+  LayoutPanelLeft,
+  CircleFadingPlus,
+  Notebook,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import PropertyManagement from "./PropertyManagement";
+import AddBlog from "./AddBlog";
+import AllBlogs from "./AllBlogs";
 
 const Admin = () => {
   const navigate = useNavigate();
   const [activePage, setActivePage] = useState("dashboard");
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
+  const [showPropertiesSubmenu, setShowPropertiesSubmenu] = useState(false);
+  const [showBlogsSubmenu, setShowBlogsSubmenu] = useState(false);
+
   const [properties, setProperties] = useState([]);
-  const [allProperties, setAllProperties] = useState([]); // ✅ For search
+  const [allProperties, setAllProperties] = useState([]);
   const [users, setUsers] = useState([]);
   const [inquiries, setInquiries] = useState([]);
 
@@ -28,6 +40,9 @@ const Admin = () => {
 
   const rowsPerPage = 10;
   const [currentPage, setCurrentPage] = useState(1);
+
+  const inquiriesRowsPerPage = 5;
+  const [inquiriesPage, setInquiriesPage] = useState(1);
 
   useEffect(() => {
     const isAdmin = localStorage.getItem("isAdmin");
@@ -100,21 +115,6 @@ const Admin = () => {
     setEditForm({});
   };
 
-  const handleSearch = (query) => {
-    setSearchQuery(query);
-    if (!query) {
-      setProperties(allProperties);
-    } else {
-      const filtered = allProperties.filter(
-        (p) =>
-          p.name.toLowerCase().includes(query.toLowerCase()) ||
-          p.propertyName.toLowerCase().includes(query.toLowerCase()) ||
-          p.location.toLowerCase().includes(query.toLowerCase())
-      );
-      setProperties(filtered);
-    }
-  };
-
   const handleAddProperty = () => {
     const name = prompt("Enter Owner Name:");
     const propertyName = prompt("Enter Property Name:");
@@ -129,6 +129,7 @@ const Admin = () => {
       setProperties(updatedList);
       setAllProperties(updatedList);
       localStorage.setItem("rockfortProperties", JSON.stringify(updatedList));
+      alert("Property added successfully.");
     }
   };
 
@@ -139,6 +140,15 @@ const Admin = () => {
     startIndex + rowsPerPage
   );
 
+  const inquiriesTotalPages = Math.ceil(
+    inquiries.length / inquiriesRowsPerPage
+  );
+  const inquiriesStartIndex = (inquiriesPage - 1) * inquiriesRowsPerPage;
+  const paginatedInquiries = inquiries.slice(
+    inquiriesStartIndex,
+    inquiriesStartIndex + inquiriesRowsPerPage
+  );
+
   const stats = {
     totalProperties: properties.length,
     totalUsers: users.length,
@@ -146,7 +156,7 @@ const Admin = () => {
 
   return (
     <div className="flex flex-col min-h-screen font-family">
-      {/* ✅ Top Navbar */}
+      {/* Top Navbar */}
       <div className="flex justify-between items-center bg-white shadow p-4">
         <h1 className="text-2xl font-bold text-blue-900">Rockfort Admin</h1>
         <button
@@ -158,7 +168,7 @@ const Admin = () => {
       </div>
 
       <div className="flex flex-1">
-        {/* ✅ Sidebar */}
+        {/* Sidebar */}
         <div
           className={`${
             isSidebarOpen ? "w-64" : "w-20"
@@ -180,21 +190,93 @@ const Admin = () => {
               <LayoutDashboard />
               {isSidebarOpen && "Dashboard"}
             </button>
-            <button
-              onClick={() => setActivePage("properties")}
-              className={`flex items-center gap-3 p-3 hover:bg-blue-700 ${
-                activePage === "properties" ? "bg-blue-700" : ""
-              }`}
-            >
-              <Home />
-              {isSidebarOpen && "Property Management"}
-            </button>
+
+            {/* Properties Menu */}
+            <div>
+              <button
+                onClick={() => setShowPropertiesSubmenu(!showPropertiesSubmenu)}
+                className={`flex items-center justify-between gap-3 p-3 w-full hover:bg-blue-700 ${
+                  activePage.includes("property") ? "bg-blue-700" : ""
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Home />
+                  {isSidebarOpen && "Properties"}
+                </span>
+                {isSidebarOpen && (
+                  <span>{showPropertiesSubmenu ? "▲" : "▼"}</span>
+                )}
+              </button>
+              {showPropertiesSubmenu && isSidebarOpen && (
+                <div className="ml-8 flex flex-col gap-1 text-sm">
+                  <button
+                    onClick={() => setActivePage("add-property")}
+                    className={`p-2 hover:bg-blue-800 text-left ${
+                      activePage === "add-property" ? "bg-blue-800" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <HousePlus /> Add Property
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => setActivePage("properties")}
+                    className={`p-2 hover:bg-blue-800 text-left ${
+                      activePage === "properties" ? "bg-blue-800" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <LayoutPanelLeft /> Property Management
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Blogs Menu */}
+            <div>
+              <button
+                onClick={() => setShowBlogsSubmenu(!showBlogsSubmenu)}
+                className={`flex items-center justify-between gap-3 p-3 w-full hover:bg-blue-700 ${
+                  activePage.includes("blog") ? "bg-blue-700" : ""
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <FilePlus2 />
+                  {isSidebarOpen && "Blogs"}
+                </span>
+                {isSidebarOpen && <span>{showBlogsSubmenu ? "▲" : "▼"}</span>}
+              </button>
+              {showBlogsSubmenu && isSidebarOpen && (
+                <div className="ml-8 flex flex-col gap-1 text-sm">
+                  <button
+                    onClick={() => setActivePage("add-blog")}
+                    className={`p-2 hover:bg-blue-800 text-left ${
+                      activePage === "add-blog" ? "bg-blue-800" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <CircleFadingPlus /> Add Blog
+                    </div>
+                  </button>
+                  <button
+                    onClick={() => setActivePage("blog-management")}
+                    className={`p-2 hover:bg-blue-800 text-left ${
+                      activePage === "blog-management" ? "bg-blue-800" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <Notebook /> Blog Management
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
           </nav>
         </div>
 
-        {/* ✅ Main Content */}
+        {/* Main Content */}
         <div className="flex-1 p-6 overflow-y-auto bg-gray-100">
-          {/* ✅ Dashboard */}
           {activePage === "dashboard" && (
             <div>
               <h2 className="text-2xl font-bold mb-5">Dashboard</h2>
@@ -225,269 +307,18 @@ const Admin = () => {
                   </div>
                 ))}
               </div>
-              {/* ✅ Properties Table */}
-              <div className="bg-white shadow rounded-lg p-6 mb-8">
-                <h3 className="text-xl font-bold mb-4">Properties</h3>
-                {properties.length === 0 ? (
-                  <div className="text-center py-8 text-gray-500">
-                    <Home className="mx-auto mb-4" size={40} />
-                    No properties listed yet
-                  </div>
-                ) : (
-                  <>
-                    <div className="overflow-x-auto">
-                      <table className="w-full border-collapse text-sm">
-                        <thead>
-                          <tr className="bg-gray-100">
-                            <th className="p-2 text-left">Name</th>
-                            <th className="p-2 text-left">Property Name</th>
-                            <th className="p-2 text-left">Size</th>
-                            <th className="p-2 text-left">Price</th>
-                            <th className="p-2 text-left">Contact</th>
-                            <th className="p-2 text-left">Location</th>
-                            <th className="p-2 text-left">Description</th>
-                            <th className="p-2 text-left">Inquired By</th>
-                            <th className="p-2 text-left">Edits</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {paginatedProperties.map((property, index) => {
-                            const buyers = inquiries.filter(
-                              (inq) => inq.propertyName === property.name
-                            );
-                            return (
-                              <tr key={index} className="border-b">
-                                <td className="p-2">{property.name}</td>
-                                <td className="p-2">{property.Propertyname}</td>
-                                <td className="p-2">{property.size}</td>
-                                <td className="p-2 text-green-600">
-                                  {property.price}
-                                </td>
-                                <td className="p-2">{property.contact}</td>
-                                <td className="p-2">{property.location}</td>
-                                <td className="p-2">{property.description}</td>
-                                <td className="p-2">
-                                  {buyers.length > 0
-                                    ? buyers.map((b, i) => (
-                                        <div key={i}>
-                                          {b.name} ({b.mobile})
-                                        </div>
-                                      ))
-                                    : "—"}
-                                </td>
-                                <td className="p-2 flex gap-2">
-                                  <button
-                                    onClick={() =>
-                                      handleEditProperty(
-                                        property,
-                                        startIndex + index
-                                      )
-                                    }
-                                    className="text-blue-600"
-                                  >
-                                    <Edit size={16} />
-                                  </button>
-                                  <button
-                                    onClick={() =>
-                                      handleDeleteProperty(startIndex + index)
-                                    }
-                                    className="text-red-600"
-                                  >
-                                    <Trash2 size={16} />
-                                  </button>
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    {/* Pagination */}
-                    {totalPages > 1 && (
-                      <div className="flex justify-center items-center gap-2 mt-4">
-                        {Array.from({ length: totalPages }, (_, i) => (
-                          <button
-                            key={i}
-                            onClick={() => setCurrentPage(i + 1)}
-                            className={`px-3 py-1 rounded text-sm ${
-                              currentPage === i + 1
-                                ? "bg-green-800 text-white"
-                                : "bg-gray-200 hover:bg-gray-300"
-                            }`}
-                          >
-                            {i + 1}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
-
-              {/* ✅ Property Inquiries Table */}
-              <div className="bg-white shadow rounded-lg p-6">
-                <h3 className="text-xl font-bold mb-4">Property Enquires</h3>
-                {inquiries.length === 0 ? (
-                  <p>No inquiries yet.</p>
-                ) : (
-                  <>
-                    <div className="overflow-x-auto">
-                      <table className="w-full border-collapse text-sm">
-                        <thead>
-                          <tr className="bg-gray-100">
-                            <th className="p-2 text-left">Name</th>
-                            <th className="p-2 text-left">Email</th>
-                            <th className="p-2 text-left">Mobile</th>
-                            <th className="p-2 text-left">Property</th>
-                            <th className="p-2 text-left">Location</th>
-                            <th className="p-2 text-left">Date</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {paginatedInquiries.map((inq, idx) => (
-                            <tr key={idx} className="border-b">
-                              <td className="p-2">{inq.name}</td>
-                              <td className="p-2">{inq.email}</td>
-                              <td className="p-2">{inq.mobile}</td>
-                              <td className="p-2">{inq.propertyName}</td>
-                              <td className="p-2">{inq.location}</td>
-                              <td className="p-2">{inq.date}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    {inquiriesTotalPages > 1 && (
-                      <div className="flex justify-center items-center gap-2 mt-4">
-                        {Array.from({ length: inquiriesTotalPages }, (_, i) => (
-                          <button
-                            key={i}
-                            onClick={() => setInquiriesPage(i + 1)}
-                            className={`px-3 py-1 rounded text-sm ${
-                              inquiriesPage === i + 1
-                                ? "bg-green-800 text-white"
-                                : "bg-gray-200 hover:bg-gray-300"
-                            }`}
-                          >
-                            {i + 1}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                )}
-              </div>
             </div>
           )}
 
-          {/* ✅ Property Management */}
-          {activePage === "properties" && (
-            <div>
-              <h2 className="text-2xl font-bold mb-5">Property Management</h2>
-              <div className="flex justify-between items-center mb-6">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => handleSearch(e.target.value)}
-                  placeholder="Search property..."
-                  className="border rounded px-4 py-2 w-1/3"
-                />
-                <button
-                  className="bg-blue-900 text-white px-4 py-2 rounded hover:bg-blue-700 cursor-pointer"
-                  onClick={handleAddProperty}
-                >
-                  + Add Property
-                </button>
-              </div>
+          {activePage === "add-property" && <PropertyManagement />}
 
-              <div className="bg-white shadow rounded-lg p-4">
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-sm">
-                    <thead>
-                      <tr className="bg-gray-100">
-                        <th className="p-2">Name</th>
-                        <th className="p-2">Property</th>
-                        <th className="p-2">Mobile</th>
-                        <th className="p-2">Email</th>
-                        <th className="p-2">Location</th>
-                        <th className="p-2">Date</th>
-                        <th className="p-2">Edits</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {properties.length === 0 ? (
-                        <tr>
-                          <td
-                            colSpan="7"
-                            className="text-center py-4 text-gray-500"
-                          >
-                            No properties available
-                          </td>
-                        </tr>
-                      ) : (
-                        paginatedProperties.map((property, index) => (
-                          <tr key={index} className="border-b hover:bg-gray-50">
-                            <td className="p-2">{property.name}</td>
-                            <td className="p-2">{property.propertyName}</td>
-                            <td className="p-2">{property.mobile}</td>
-                            <td className="p-2">{property.email}</td>
-                            <td className="p-2">{property.location}</td>
-                            <td className="p-2">{property.date}</td>
-                            <td className="p-2 flex gap-3">
-                              <button
-                                onClick={() =>
-                                  handleEditProperty(
-                                    property,
-                                    startIndex + index
-                                  )
-                                }
-                                className="text-blue-600"
-                              >
-                                <Edit size={16} />
-                              </button>
-                              <button
-                                onClick={() =>
-                                  handleDeleteProperty(startIndex + index)
-                                }
-                                className="text-red-600"
-                              >
-                                <Trash2 size={16} />
-                              </button>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex justify-center items-center gap-2 mt-4">
-                  {Array.from({ length: totalPages }, (_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setCurrentPage(i + 1)}
-                      className={`px-3 py-1 rounded text-sm ${
-                        currentPage === i + 1
-                          ? "bg-green-800 text-white"
-                          : "bg-gray-200 hover:bg-gray-300"
-                      }`}
-                    >
-                      {i + 1}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+          {activePage === "properties" && <PropertyManagement />}
+          {activePage === "add-blog" && <AddBlog />}
+          {activePage === "blog-management" && <AllBlogs />}
         </div>
       </div>
 
-      {/* ✅ Edit Modal */}
+      {/* Edit Modal */}
       {isEditDialogOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white p-6 rounded shadow max-w-md w-full">

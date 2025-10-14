@@ -128,6 +128,8 @@ export default function AmenitiesCarousel() {
             ))}
           </Swiper>
         </div>
+
+        
       </div>
     </div>
   );
